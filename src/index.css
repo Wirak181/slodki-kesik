@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-espresso: #4D3D3D;
+  --color-espresso-deep: #342828;
+  --color-cream: #F8F4EC;
+  --color-cream-soft: #EFE7DA;
+  --color-parchment: #ECE2CE;
+  --color-cocoa-ink: #382B2B;
+  --color-cocoa-muted: #766461;
+  --color-berry: #7E2D45;
+  --color-blush: #E4B7BC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #4D3D3D;
+    color: #382B2B;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtelna, w pełni sprzętowa poświata bez ciężkich filtrów SVG */
+.paper-grain {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Płynny marquee na GPU */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Elegancki scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFE7DA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8B7673;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4D3D3D;
+}
