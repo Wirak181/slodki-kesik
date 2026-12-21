@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://slodkikesik.pl/sitemap.xml
