@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeStrip } from './components/MarqueeStrip';
@@ -23,6 +24,7 @@ export function App() {
         <OrderAndContactSection selectedInspiration={selectedInspiration} />
       </main>
       <Footer />
+      <Analytics />
     </div>
   );
 }
